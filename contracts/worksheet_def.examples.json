@@ -1,0 +1,167 @@
+{
+  "valid": [
+    {
+      "schema": "eie.wlink.worksheet_def/1",
+      "id": "custom:bowtie/1",
+      "name": "Invented bowtie",
+      "levels": [
+        {
+          "key": "hazard",
+          "label": "Hazard",
+          "parent": null,
+          "many": false
+        }
+      ],
+      "columns": [
+        {
+          "key": "text",
+          "label": "Description",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "ai_may_propose": [
+        "text"
+      ],
+      "ai_may_not_propose": [
+        "rank",
+        "approval",
+        "effectiveness"
+      ]
+    },
+    {
+      "schema": "eie.wlink.worksheet_def/1",
+      "id": "custom:bowtie/1",
+      "name": "Invented bowtie",
+      "levels": [
+        {
+          "key": "hazard",
+          "label": "Hazard",
+          "parent": null,
+          "many": false
+        }
+      ],
+      "columns": [
+        {
+          "key": "text",
+          "label": "Description",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "ai_may_propose": [
+        "text"
+      ],
+      "ai_may_not_propose": [
+        "rank",
+        "approval",
+        "effectiveness"
+      ],
+      "future_extension": "ignored"
+    },
+    {
+      "schema": "eie.wlink.worksheet_def/1",
+      "id": "custom:bowtie/1",
+      "name": "Invented bowtie",
+      "levels": [
+        {
+          "key": "hazard",
+          "label": "Hazard",
+          "parent": null,
+          "many": false
+        }
+      ],
+      "columns": [
+        {
+          "key": "text",
+          "label": "Description",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "ai_may_propose": [
+        "text"
+      ],
+      "ai_may_not_propose": [
+        "rank",
+        "approval",
+        "effectiveness"
+      ],
+      "future_extension": {
+        "version": 2
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "schema": "eie.wlink.worksheet_def/1",
+      "id": "custom:bowtie/1",
+      "name": "Invented bowtie",
+      "levels": [
+        {
+          "key": "hazard",
+          "label": "Hazard",
+          "parent": null,
+          "many": false
+        }
+      ],
+      "columns": [],
+      "ai_may_propose": [
+        "text"
+      ],
+      "ai_may_not_propose": [
+        "rank",
+        "approval",
+        "effectiveness"
+      ]
+    },
+    {
+      "schema": "eie.wlink.worksheet_def/1",
+      "id": "custom:bowtie/1",
+      "name": "Invented bowtie",
+      "columns": [
+        {
+          "key": "text",
+          "label": "Description",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "ai_may_propose": [
+        "text"
+      ],
+      "ai_may_not_propose": [
+        "rank",
+        "approval",
+        "effectiveness"
+      ]
+    },
+    {
+      "schema": "eie.wlink.worksheet_def/1",
+      "id": "custom:bowtie/1",
+      "name": "Invented bowtie",
+      "levels": [
+        {
+          "key": "hazard",
+          "label": "Hazard",
+          "parent": null,
+          "many": false
+        }
+      ],
+      "columns": [
+        {
+          "key": "text",
+          "label": "Description",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "ai_may_propose": "text",
+      "ai_may_not_propose": [
+        "rank",
+        "approval",
+        "effectiveness"
+      ]
+    }
+  ]
+}

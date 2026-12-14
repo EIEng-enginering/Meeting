@@ -1,0 +1,93 @@
+{
+  "valid": [
+    {
+      "schema": "eie.wlink.segment/1",
+      "segment_id": "33333333-3333-4333-8333-333333333333",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_ms": null,
+      "end_ms": null,
+      "speaker": null,
+      "text": "Invented pump stopped.",
+      "text_redacted": "Invented pump stopped.",
+      "confidence": null,
+      "source": "UPLOAD",
+      "audio_chunk_seq": null,
+      "document_ref": "mock.txt paragraph 1"
+    },
+    {
+      "schema": "eie.wlink.segment/1",
+      "segment_id": "33333333-3333-4333-8333-333333333333",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_ms": null,
+      "end_ms": null,
+      "speaker": null,
+      "text": "Invented pump stopped.",
+      "text_redacted": "Invented pump stopped.",
+      "confidence": null,
+      "source": "UPLOAD",
+      "audio_chunk_seq": null,
+      "document_ref": "mock.txt paragraph 1",
+      "future_extension": "ignored"
+    },
+    {
+      "schema": "eie.wlink.segment/1",
+      "segment_id": "33333333-3333-4333-8333-333333333333",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_ms": null,
+      "end_ms": null,
+      "speaker": null,
+      "text": "Invented pump stopped.",
+      "text_redacted": "Invented pump stopped.",
+      "confidence": null,
+      "source": "UPLOAD",
+      "audio_chunk_seq": null,
+      "document_ref": "mock.txt paragraph 1",
+      "future_extension": {
+        "version": 2
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "schema": "eie.wlink.segment/1",
+      "segment_id": "33333333-3333-4333-8333-333333333333",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_ms": null,
+      "end_ms": null,
+      "speaker": null,
+      "text_redacted": "Invented pump stopped.",
+      "confidence": null,
+      "source": "UPLOAD",
+      "audio_chunk_seq": null,
+      "document_ref": "mock.txt paragraph 1"
+    },
+    {
+      "schema": "eie.wlink.segment/1",
+      "segment_id": "33333333-3333-4333-8333-333333333333",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_ms": null,
+      "end_ms": null,
+      "speaker": null,
+      "text": "Invented pump stopped.",
+      "text_redacted": "Invented pump stopped.",
+      "confidence": 2,
+      "source": "UPLOAD",
+      "audio_chunk_seq": null,
+      "document_ref": "mock.txt paragraph 1"
+    },
+    {
+      "schema": "eie.wlink.segment/1",
+      "segment_id": "33333333-3333-4333-8333-333333333333",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_ms": 12,
+      "end_ms": null,
+      "speaker": null,
+      "text": "Invented pump stopped.",
+      "text_redacted": "Invented pump stopped.",
+      "confidence": null,
+      "source": "UPLOAD",
+      "audio_chunk_seq": null,
+      "document_ref": "mock.txt paragraph 1"
+    }
+  ]
+}

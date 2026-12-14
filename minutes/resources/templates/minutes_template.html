@@ -1,0 +1,42 @@
+<!-- Minutes template for PDF. Change it in any text editor. Keep the {{words}} in double braces where you want the content.
+     Words: title type date place chair minute_taker attendees apologies interests next_meeting status
+     Blocks: agenda summary topics decisions actions questions unsupported checks -->
+<html>
+<head>
+<style>
+  h1 { font-size: 18pt; color: #0b5394; }
+  h2 { font-size: 13pt; color: #0b5394; margin-top: 14px; }
+  h3 { font-size: 11pt; margin-top: 8px; }
+  td, th { vertical-align: top; }
+</style>
+</head>
+<body>
+<h1>Minutes: {{title}}</h1>
+<p><i>{{status}}</i></p>
+<table cellspacing="0" cellpadding="3">
+  <tr><td><b>Meeting type</b></td><td>{{type}}</td></tr>
+  <tr><td><b>Date</b></td><td>{{date}}</td></tr>
+  <tr><td><b>Place</b></td><td>{{place}}</td></tr>
+  <tr><td><b>Chair</b></td><td>{{chair}}</td></tr>
+  <tr><td><b>Minute taker</b></td><td>{{minute_taker}}</td></tr>
+  <tr><td><b>Attendees</b></td><td>{{attendees}}</td></tr>
+  <tr><td><b>Apologies</b></td><td>{{apologies}}</td></tr>
+  <tr><td><b>Declarations of interest</b></td><td>{{interests}}</td></tr>
+  <tr><td><b>Next meeting</b></td><td>{{next_meeting}}</td></tr>
+</table>
+<h2>Agenda</h2>
+{{agenda}}
+<h2>Summary</h2>
+{{summary}}
+<h2>Discussion</h2>
+{{topics}}
+<h2>Decisions</h2>
+{{decisions}}
+<h2>Actions</h2>
+{{actions}}
+<h2>Open questions</h2>
+{{questions}}
+{{unsupported}}
+{{checks}}
+</body>
+</html>

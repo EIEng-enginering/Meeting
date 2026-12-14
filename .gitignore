@@ -1,0 +1,31 @@
+# Secrets and keys: never in source control
+*.p12
+*.jks
+*.keystore
+key.properties
+*.pem
+.env
+data.key
+# Meeting data
+data/
+*.wlink.sqlite
+*.wlink.audio/
+*.dat
+# Build output and local tools
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+out/
+release/
+original/
+.dart_tool/
+.flutter-plugins-dependencies
+.gradle/
+local.properties
+*.apk
+*.aab
+*.zip
+piece.wav
+.claude/

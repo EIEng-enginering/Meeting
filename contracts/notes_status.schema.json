@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:notes_status:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.notes_status/1"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "case_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "last_seq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "synthetic_only": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "session_id",
+    "case_id",
+    "count",
+    "last_seq",
+    "synthetic_only"
+  ],
+  "additionalProperties": true
+}

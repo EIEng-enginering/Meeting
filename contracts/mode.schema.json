@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:mode:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.mode/1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "input": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "AUDIO",
+          "TYPED_NOTE",
+          "UPLOAD"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "extraction_trigger": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "ON_PAUSE",
+            "ON_TOPIC_CHANGE",
+            "EVERY_N_SEGMENTS",
+            "END_OF_SESSION",
+            "ON_DEMAND"
+          ]
+        },
+        "pause_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "n_segments": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "type",
+        "pause_seconds",
+        "n_segments"
+      ],
+      "additionalProperties": true
+    },
+    "write_policy": {
+      "enum": [
+        "NONE",
+        "AUTO_WRITE_DRAFT",
+        "PROPOSE_FOR_TAP",
+        "PROPOSE_FOR_BATCH_REVIEW"
+      ]
+    },
+    "allow_ai_inferred": {
+      "type": "boolean"
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "NODE",
+          "HAZOP_ENTRY",
+          "CAUSE",
+          "CONSEQUENCE",
+          "SAFEGUARD_CLAIM",
+          "RECOMMENDATION",
+          "ACTION",
+          "PARKING_ITEM",
+          "PARTICIPANT_NOTE",
+          "HAZID_ENTRY",
+          "CUSTOM_ROW",
+          "LOPA_CANDIDATE"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 30
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "pass_after_session": {
+          "type": "boolean"
+        },
+        "require_quote": {
+          "const": true
+        }
+      },
+      "required": [
+        "pass_after_session",
+        "require_quote"
+      ],
+      "additionalProperties": true
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "max_usd": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "max_requests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "max_usd",
+        "max_requests"
+      ],
+      "additionalProperties": true
+    },
+    "model_profile": {
+      "enum": [
+        "INTERACTIVE",
+        "LOW_COST",
+        "OPTIMUM",
+        "MAXIMUM"
+      ]
+    },
+    "redaction": {
+      "const": true
+    },
+    "consolidate_after_session": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "input",
+    "extraction_trigger",
+    "write_policy",
+    "allow_ai_inferred",
+    "kinds",
+    "review",
+    "budget",
+    "model_profile",
+    "redaction",
+    "consolidate_after_session"
+  ],
+  "additionalProperties": true
+}

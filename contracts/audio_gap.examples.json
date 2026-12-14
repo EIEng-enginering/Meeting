@@ -1,0 +1,51 @@
+{
+  "valid": [
+    {
+      "schema": "eie.wlink.audio_gap/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_offset_ms": 30000,
+      "end_offset_ms": 45000,
+      "reason": "INTERRUPTED_BY_CALL"
+    },
+    {
+      "schema": "eie.wlink.audio_gap/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_offset_ms": 30000,
+      "end_offset_ms": 45000,
+      "reason": "INTERRUPTED_BY_CALL",
+      "future_extension": "ignored"
+    },
+    {
+      "schema": "eie.wlink.audio_gap/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_offset_ms": 30000,
+      "end_offset_ms": 45000,
+      "reason": "INTERRUPTED_BY_CALL",
+      "future_extension": {
+        "version": 2
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "schema": "eie.wlink.audio_gap/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_offset_ms": 30000,
+      "end_offset_ms": 45000,
+      "reason": "FREE_TEXT"
+    },
+    {
+      "schema": "eie.wlink.audio_gap/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "start_offset_ms": 30000,
+      "end_offset_ms": -1,
+      "reason": "INTERRUPTED_BY_CALL"
+    },
+    {
+      "schema": "eie.wlink.audio_gap/1",
+      "start_offset_ms": 30000,
+      "end_offset_ms": 45000,
+      "reason": "INTERRUPTED_BY_CALL"
+    }
+  ]
+}

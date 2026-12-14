@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:pair_request:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.pair_request/1"
+    },
+    "case_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "pair_token": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 128
+    },
+    "device_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    }
+  },
+  "required": [
+    "schema",
+    "case_id",
+    "pair_token",
+    "device_name"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:proposal:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.proposal/1"
+    },
+    "proposal_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "kind": {
+      "enum": [
+        "NODE",
+        "HAZOP_ENTRY",
+        "CAUSE",
+        "CONSEQUENCE",
+        "SAFEGUARD_CLAIM",
+        "RECOMMENDATION",
+        "ACTION",
+        "PARKING_ITEM",
+        "PARTICIPANT_NOTE",
+        "HAZID_ENTRY",
+        "CUSTOM_ROW",
+        "LOPA_CANDIDATE"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "node_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "entry_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "node_ref",
+        "entry_ref"
+      ],
+      "additionalProperties": true
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "parameter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "guideword": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "deviation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "boundary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "design_intent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "start_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "document_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "segment_id",
+          "start_ms",
+          "end_ms",
+          "quote",
+          "document_ref"
+        ],
+        "additionalProperties": true
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "evidence_status": {
+      "enum": [
+        "VERIFIED_QUOTES",
+        "PARTIAL",
+        "NONE"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "SAID_IN_ROOM",
+        "AI_INFERRED"
+      ]
+    },
+    "ai_tag": {
+      "const": "[AI DRAFT — unreviewed]"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "AUTO_WRITTEN_UNREVIEWED",
+        "ACCEPTED",
+        "EDITED_ACCEPTED",
+        "REJECTED",
+        "HELD"
+      ]
+    },
+    "mode_profile_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "cost_usd": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "proposal_id",
+    "session_id",
+    "run_id",
+    "kind",
+    "target",
+    "payload",
+    "evidence",
+    "evidence_status",
+    "origin",
+    "ai_tag",
+    "status",
+    "mode_profile_id",
+    "model",
+    "cost_usd"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "AUTO_WRITTEN_UNREVIEWED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "const": "SAID_IN_ROOM"
+          },
+          "evidence_status": {
+            "const": "VERIFIED_QUOTES"
+          }
+        }
+      }
+    }
+  ]
+}

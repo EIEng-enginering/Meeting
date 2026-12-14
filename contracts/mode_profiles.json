@@ -1,0 +1,288 @@
+[
+  {
+    "schema": "eie.wlink.mode/1",
+    "id": "A_RECORD_THEN_GENERATE",
+    "name": "Record then generate",
+    "input": [
+      "AUDIO",
+      "TYPED_NOTE"
+    ],
+    "extraction_trigger": {
+      "type": "END_OF_SESSION",
+      "pause_seconds": 8,
+      "n_segments": 12
+    },
+    "write_policy": "AUTO_WRITE_DRAFT",
+    "allow_ai_inferred": false,
+    "kinds": [
+      "NODE",
+      "HAZOP_ENTRY",
+      "CAUSE",
+      "CONSEQUENCE",
+      "SAFEGUARD_CLAIM",
+      "RECOMMENDATION",
+      "ACTION",
+      "PARKING_ITEM",
+      "PARTICIPANT_NOTE",
+      "HAZID_ENTRY",
+      "CUSTOM_ROW",
+      "LOPA_CANDIDATE"
+    ],
+    "review": {
+      "pass_after_session": true,
+      "require_quote": true
+    },
+    "budget": {
+      "max_usd": 5.0,
+      "max_requests": 300
+    },
+    "model_profile": "OPTIMUM",
+    "redaction": true,
+    "consolidate_after_session": false
+  },
+  {
+    "schema": "eie.wlink.mode/1",
+    "id": "B_LIVE_AUTOFILL",
+    "name": "Live auto-fill",
+    "input": [
+      "AUDIO",
+      "TYPED_NOTE"
+    ],
+    "extraction_trigger": {
+      "type": "ON_PAUSE",
+      "pause_seconds": 8,
+      "n_segments": 12
+    },
+    "write_policy": "AUTO_WRITE_DRAFT",
+    "allow_ai_inferred": false,
+    "kinds": [
+      "NODE",
+      "HAZOP_ENTRY",
+      "CAUSE",
+      "CONSEQUENCE",
+      "SAFEGUARD_CLAIM",
+      "RECOMMENDATION",
+      "ACTION",
+      "PARKING_ITEM",
+      "PARTICIPANT_NOTE",
+      "HAZID_ENTRY",
+      "CUSTOM_ROW",
+      "LOPA_CANDIDATE"
+    ],
+    "review": {
+      "pass_after_session": true,
+      "require_quote": true
+    },
+    "budget": {
+      "max_usd": 5.0,
+      "max_requests": 300
+    },
+    "model_profile": "INTERACTIVE",
+    "redaction": true,
+    "consolidate_after_session": false
+  },
+  {
+    "schema": "eie.wlink.mode/1",
+    "id": "C_LIVE_CONFIRM",
+    "name": "Live suggest and confirm",
+    "input": [
+      "AUDIO",
+      "TYPED_NOTE"
+    ],
+    "extraction_trigger": {
+      "type": "ON_PAUSE",
+      "pause_seconds": 8,
+      "n_segments": 12
+    },
+    "write_policy": "PROPOSE_FOR_TAP",
+    "allow_ai_inferred": false,
+    "kinds": [
+      "NODE",
+      "HAZOP_ENTRY",
+      "CAUSE",
+      "CONSEQUENCE",
+      "SAFEGUARD_CLAIM",
+      "RECOMMENDATION",
+      "ACTION",
+      "PARKING_ITEM",
+      "PARTICIPANT_NOTE",
+      "HAZID_ENTRY",
+      "CUSTOM_ROW",
+      "LOPA_CANDIDATE"
+    ],
+    "review": {
+      "pass_after_session": true,
+      "require_quote": true
+    },
+    "budget": {
+      "max_usd": 5.0,
+      "max_requests": 300
+    },
+    "model_profile": "INTERACTIVE",
+    "redaction": true,
+    "consolidate_after_session": false
+  },
+  {
+    "schema": "eie.wlink.mode/1",
+    "id": "D_REVIEW",
+    "name": "Post-meeting review",
+    "input": [
+      "AUDIO",
+      "TYPED_NOTE",
+      "UPLOAD"
+    ],
+    "extraction_trigger": {
+      "type": "ON_DEMAND",
+      "pause_seconds": 8,
+      "n_segments": 12
+    },
+    "write_policy": "PROPOSE_FOR_BATCH_REVIEW",
+    "allow_ai_inferred": false,
+    "kinds": [
+      "NODE",
+      "HAZOP_ENTRY",
+      "CAUSE",
+      "CONSEQUENCE",
+      "SAFEGUARD_CLAIM",
+      "RECOMMENDATION",
+      "ACTION",
+      "PARKING_ITEM",
+      "PARTICIPANT_NOTE",
+      "HAZID_ENTRY",
+      "CUSTOM_ROW",
+      "LOPA_CANDIDATE"
+    ],
+    "review": {
+      "pass_after_session": true,
+      "require_quote": true
+    },
+    "budget": {
+      "max_usd": 5.0,
+      "max_requests": 300
+    },
+    "model_profile": "OPTIMUM",
+    "redaction": true,
+    "consolidate_after_session": false
+  },
+  {
+    "schema": "eie.wlink.mode/1",
+    "id": "E_TYPED_NOTES",
+    "name": "Typed notes",
+    "input": [
+      "TYPED_NOTE"
+    ],
+    "extraction_trigger": {
+      "type": "ON_DEMAND",
+      "pause_seconds": 8,
+      "n_segments": 12
+    },
+    "write_policy": "PROPOSE_FOR_TAP",
+    "allow_ai_inferred": false,
+    "kinds": [
+      "NODE",
+      "HAZOP_ENTRY",
+      "CAUSE",
+      "CONSEQUENCE",
+      "SAFEGUARD_CLAIM",
+      "RECOMMENDATION",
+      "ACTION",
+      "PARKING_ITEM",
+      "PARTICIPANT_NOTE",
+      "HAZID_ENTRY",
+      "CUSTOM_ROW",
+      "LOPA_CANDIDATE"
+    ],
+    "review": {
+      "pass_after_session": true,
+      "require_quote": true
+    },
+    "budget": {
+      "max_usd": 5.0,
+      "max_requests": 300
+    },
+    "model_profile": "INTERACTIVE",
+    "redaction": true,
+    "consolidate_after_session": false
+  },
+  {
+    "schema": "eie.wlink.mode/1",
+    "id": "F_UPLOAD_AND_FILL",
+    "name": "Upload and fill",
+    "input": [
+      "UPLOAD"
+    ],
+    "extraction_trigger": {
+      "type": "ON_DEMAND",
+      "pause_seconds": 8,
+      "n_segments": 12
+    },
+    "write_policy": "PROPOSE_FOR_BATCH_REVIEW",
+    "allow_ai_inferred": false,
+    "kinds": [
+      "NODE",
+      "HAZOP_ENTRY",
+      "CAUSE",
+      "CONSEQUENCE",
+      "SAFEGUARD_CLAIM",
+      "RECOMMENDATION",
+      "ACTION",
+      "PARKING_ITEM",
+      "PARTICIPANT_NOTE",
+      "HAZID_ENTRY",
+      "CUSTOM_ROW",
+      "LOPA_CANDIDATE"
+    ],
+    "review": {
+      "pass_after_session": true,
+      "require_quote": true
+    },
+    "budget": {
+      "max_usd": 5.0,
+      "max_requests": 300
+    },
+    "model_profile": "OPTIMUM",
+    "redaction": true,
+    "consolidate_after_session": false
+  },
+  {
+    "schema": "eie.wlink.mode/1",
+    "id": "G_HYBRID",
+    "name": "Hybrid",
+    "input": [
+      "AUDIO",
+      "TYPED_NOTE"
+    ],
+    "extraction_trigger": {
+      "type": "ON_PAUSE",
+      "pause_seconds": 8,
+      "n_segments": 12
+    },
+    "write_policy": "AUTO_WRITE_DRAFT",
+    "allow_ai_inferred": false,
+    "kinds": [
+      "NODE",
+      "HAZOP_ENTRY",
+      "CAUSE",
+      "CONSEQUENCE",
+      "SAFEGUARD_CLAIM",
+      "RECOMMENDATION",
+      "ACTION",
+      "PARKING_ITEM",
+      "PARTICIPANT_NOTE",
+      "HAZID_ENTRY",
+      "CUSTOM_ROW",
+      "LOPA_CANDIDATE"
+    ],
+    "review": {
+      "pass_after_session": true,
+      "require_quote": true
+    },
+    "budget": {
+      "max_usd": 5.0,
+      "max_requests": 300
+    },
+    "model_profile": "INTERACTIVE",
+    "redaction": true,
+    "consolidate_after_session": true
+  }
+]

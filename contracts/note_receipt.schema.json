@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:note_receipt:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.note_receipt/1"
+    },
+    "note_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "case_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "text_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "received_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(?:Z|\\+00:00)$"
+    },
+    "received_by_device": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "status": {
+      "const": "STORED"
+    },
+    "synthetic_only": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "note_id",
+    "session_id",
+    "case_id",
+    "seq",
+    "text_sha256",
+    "received_utc",
+    "received_by_device",
+    "status",
+    "synthetic_only"
+  ],
+  "additionalProperties": true
+}

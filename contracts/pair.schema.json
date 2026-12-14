@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:pair:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.pair/1"
+    },
+    "host": {
+      "type": "string",
+      "format": "ipv4"
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "cert_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "pair_token": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 128
+    },
+    "case_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "case_title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    }
+  },
+  "required": [
+    "schema",
+    "host",
+    "port",
+    "cert_sha256",
+    "pair_token",
+    "case_id",
+    "case_title"
+  ],
+  "additionalProperties": true
+}

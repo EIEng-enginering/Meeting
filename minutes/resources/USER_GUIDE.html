@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EIE Minutes: short guide</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; max-width: 46em; margin: 2em auto; padding: 0 1em; line-height: 1.5; color: #111; background: #fff; }
+  h1, h2 { color: #0b5394; }
+  .warn { border: 2px solid #b00020; padding: .6em 1em; }
+</style>
+</head>
+<body>
+<h1>EIE Minutes: short guide</h1>
+
+<p class="warn"><b>Before you record anyone:</b> laws about recording conversations differ from place to place. In many places you need the
+agreement of everyone present. Tell people, ask them, and do not record if someone objects. The phone app makes you confirm this before each
+session. If you are not sure what applies to you, get advice first.</p>
+
+<h2>Set up once</h2>
+<ol>
+  <li>Press <b>Settings</b>. On <b>Speech engine and data</b>, download the speech engine (the program asks first and shows the size), or choose files you already have.</li>
+  <li>On the same tab press <b>Show recovery key</b>. Write it down and keep it away from this PC. Without it, your recordings cannot be opened if this Windows account is lost.</li>
+  <li>To have minutes drafted by AI: on the <b>AI</b> tab paste your own OpenAI API key, press <b>Save key</b>, <b>Refresh list</b>, choose a model, then <b>Test key</b>. OpenAI charges your account.</li>
+  <li>On <b>Recording consent</b> you can change the words read to the room.</li>
+  <li>Install the EIE Minutes app on the phone.</li>
+</ol>
+
+<h2>Record a meeting</h2>
+<p>The meetings are listed on the left. The page on the right shows the chosen meeting in three steps (Record, Transcript, Minutes); the next step is the blue button.</p>
+<ol>
+  <li>PC: <b>New meeting</b>, give it a name and type, and add who is there. Then <b>Record with phone</b>, <b>Start the phone link</b>, and tick <b>Allow audio from phones</b>. If Windows asks about the network, allow private networks only.</li>
+  <li>Phone (same Wi-Fi): <b>Scan PC pairing QR</b>, check the meeting name, pair.</li>
+  <li>Phone: press <b>Record audio</b> under the meeting, enter your name, read the words shown to everyone, tick the box, <b>Start session</b>, then <b>Start recording</b>.</li>
+  <li>To have names on the transcript: once recording, ask <b>each person in turn</b> to say "My name is ..." and a sentence or two more.</li>
+  <li>Press <b>Stop recording</b> at the end. Leave the phone near the PC until it says all audio is delivered.</li>
+</ol>
+<p>Without audio you can take typed notes instead: <b>Typed notes</b> on the phone.</p>
+
+<h2>Transcript</h2>
+<p>Words appear on the PC as the audio arrives. <b>Open transcript</b> lets you listen, correct mistakes and finish anything not yet transcribed.
+<b>Save as text</b> downloads it at any time. The speech engine makes mistakes.</p>
+
+<h2>Who is speaking</h2>
+<ol>
+  <li>In the transcript window press <b>Who is speaking?</b> The first time, press <b>Download the voice model</b> (27 MB, once).</li>
+  <li>Introductions found at the start are filled in for you. For each person check the name, choose a line where they are talking and press <b>Play</b> to make sure it is them. <b>Add a person</b> for anyone missing.</li>
+  <li>Press <b>Name the speakers</b>. The other lines are matched by voice; later words are named as they arrive.</li>
+  <li>To change one line, select it and choose from <b>Selected line is</b>. Your choice is never overwritten.</li>
+</ol>
+<p><b>Names can be wrong.</b> Add everyone who speaks: a person left off the list can be given somebody else's name. Short remarks and unclear voices are left as "Speech". Check any name that matters, such as who agreed to do something.</p>
+<p>Voices are compared on this PC only and no voice print is kept. If the minutes are written with AI, the names on lines are sent with the text (your replacement list applies to them too).</p>
+
+<h2>Minutes</h2>
+<ol>
+  <li><b>Write with AI</b>. Read what will be sent, replace any names you do not want to send, tick the agreement box, press <b>Generate</b>. Only text is sent, never audio.</li>
+  <li><b>Check and export</b>. Check each decision, action and question against its quote, and listen if in doubt. An item marked <b>Not supported</b> was not found in what was said: delete it, or keep it as your own item.</li>
+  <li>Press <b>Approve minutes</b>, then <b>Export to Word</b> or <b>Export to PDF</b>. Until approved, exports are marked DRAFT.</li>
+</ol>
+<p>Without an AI account use <b>Write by hand</b>.</p>
+<p>The program checks only that a quoted sentence was really said or typed. It cannot check that an item means the same thing. You are responsible for the minutes.</p>
+
+<p>Keys: Ctrl+N new meeting, Ctrl+F search, F1 this guide.</p>
+
+<h2>Look after the data</h2>
+<ul>
+  <li>Recordings, transcripts and minutes are encrypted on this PC. Exported Word and PDF files are <b>not</b>: store them with care.</li>
+  <li>Nothing is deleted automatically. Use <b>Delete</b> on the meeting's page when you no longer need it.</li>
+  <li>Back up the data folder together with your recovery key.</li>
+</ul>
+
+<h2>If something does not work</h2>
+<ul>
+  <li><b>Phone cannot reach the PC:</b> same Wi-Fi (not a guest network), phone link started, allowed through the Windows firewall on private networks, then press <b>New code</b> and scan again.</li>
+  <li><b>No words appear:</b> Settings, Speech engine and data: check the engine is set up.</li>
+  <li><b>AI errors:</b> Settings, AI, Test key. The message says whether it is the key, the account's credit or the model.</li>
+</ul>
+<p><small>Speaker recognition uses the WeSpeaker ResNet34 model (github.com/wenet-e2e/wespeaker), trained on VoxCeleb, licensed CC BY 4.0
+(creativecommons.org/licenses/by/4.0), packaged by the sherpa-onnx project.</small></p>
+</body>
+</html>

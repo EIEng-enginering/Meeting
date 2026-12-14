@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:decision:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.decision/1"
+    },
+    "proposal_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "decision": {
+      "enum": [
+        "ACCEPT",
+        "EDIT_ACCEPT",
+        "REJECT",
+        "HOLD"
+      ]
+    },
+    "edited_payload": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            "parameter": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            "guideword": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            "deviation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            "boundary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            "design_intent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "device_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "decided_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(?:Z|\\+00:00)$"
+    }
+  },
+  "required": [
+    "schema",
+    "proposal_id",
+    "decision",
+    "edited_payload",
+    "reason",
+    "actor",
+    "device_id",
+    "decided_utc"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "REJECT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "EDIT_ACCEPT"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "edited_payload": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "parameter": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "guideword": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "deviation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "boundary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "design_intent": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        }
+      }
+    }
+  ]
+}

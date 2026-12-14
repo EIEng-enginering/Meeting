@@ -1,0 +1,246 @@
+{
+  "valid": [
+    {
+      "schema": "eie.wlink.mode/1",
+      "id": "F_UPLOAD_AND_FILL",
+      "name": "Upload and fill",
+      "input": [
+        "UPLOAD"
+      ],
+      "extraction_trigger": {
+        "type": "ON_DEMAND",
+        "pause_seconds": 8,
+        "n_segments": 12
+      },
+      "write_policy": "PROPOSE_FOR_BATCH_REVIEW",
+      "allow_ai_inferred": false,
+      "kinds": [
+        "NODE",
+        "HAZOP_ENTRY",
+        "CAUSE",
+        "CONSEQUENCE",
+        "SAFEGUARD_CLAIM",
+        "RECOMMENDATION",
+        "ACTION",
+        "PARKING_ITEM",
+        "PARTICIPANT_NOTE",
+        "HAZID_ENTRY",
+        "CUSTOM_ROW",
+        "LOPA_CANDIDATE"
+      ],
+      "review": {
+        "pass_after_session": true,
+        "require_quote": true
+      },
+      "budget": {
+        "max_usd": 5.0,
+        "max_requests": 300
+      },
+      "model_profile": "OPTIMUM",
+      "redaction": true,
+      "consolidate_after_session": false
+    },
+    {
+      "schema": "eie.wlink.mode/1",
+      "id": "F_UPLOAD_AND_FILL",
+      "name": "Upload and fill",
+      "input": [
+        "UPLOAD"
+      ],
+      "extraction_trigger": {
+        "type": "ON_DEMAND",
+        "pause_seconds": 8,
+        "n_segments": 12
+      },
+      "write_policy": "PROPOSE_FOR_BATCH_REVIEW",
+      "allow_ai_inferred": false,
+      "kinds": [
+        "NODE",
+        "HAZOP_ENTRY",
+        "CAUSE",
+        "CONSEQUENCE",
+        "SAFEGUARD_CLAIM",
+        "RECOMMENDATION",
+        "ACTION",
+        "PARKING_ITEM",
+        "PARTICIPANT_NOTE",
+        "HAZID_ENTRY",
+        "CUSTOM_ROW",
+        "LOPA_CANDIDATE"
+      ],
+      "review": {
+        "pass_after_session": true,
+        "require_quote": true
+      },
+      "budget": {
+        "max_usd": 5.0,
+        "max_requests": 300
+      },
+      "model_profile": "OPTIMUM",
+      "redaction": true,
+      "consolidate_after_session": false,
+      "future_extension": "ignored"
+    },
+    {
+      "schema": "eie.wlink.mode/1",
+      "id": "F_UPLOAD_AND_FILL",
+      "name": "Upload and fill",
+      "input": [
+        "UPLOAD"
+      ],
+      "extraction_trigger": {
+        "type": "ON_DEMAND",
+        "pause_seconds": 8,
+        "n_segments": 12
+      },
+      "write_policy": "PROPOSE_FOR_BATCH_REVIEW",
+      "allow_ai_inferred": false,
+      "kinds": [
+        "NODE",
+        "HAZOP_ENTRY",
+        "CAUSE",
+        "CONSEQUENCE",
+        "SAFEGUARD_CLAIM",
+        "RECOMMENDATION",
+        "ACTION",
+        "PARKING_ITEM",
+        "PARTICIPANT_NOTE",
+        "HAZID_ENTRY",
+        "CUSTOM_ROW",
+        "LOPA_CANDIDATE"
+      ],
+      "review": {
+        "pass_after_session": true,
+        "require_quote": true
+      },
+      "budget": {
+        "max_usd": 5.0,
+        "max_requests": 300
+      },
+      "model_profile": "OPTIMUM",
+      "redaction": true,
+      "consolidate_after_session": false,
+      "future_extension": {
+        "version": 2
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "schema": "eie.wlink.mode/1",
+      "id": "F_UPLOAD_AND_FILL",
+      "name": "Upload and fill",
+      "input": [
+        "UPLOAD"
+      ],
+      "extraction_trigger": {
+        "type": "ON_DEMAND",
+        "pause_seconds": 8,
+        "n_segments": 12
+      },
+      "write_policy": "PROPOSE_FOR_BATCH_REVIEW",
+      "allow_ai_inferred": false,
+      "kinds": [
+        "NODE",
+        "HAZOP_ENTRY",
+        "CAUSE",
+        "CONSEQUENCE",
+        "SAFEGUARD_CLAIM",
+        "RECOMMENDATION",
+        "ACTION",
+        "PARKING_ITEM",
+        "PARTICIPANT_NOTE",
+        "HAZID_ENTRY",
+        "CUSTOM_ROW",
+        "LOPA_CANDIDATE"
+      ],
+      "budget": {
+        "max_usd": 5.0,
+        "max_requests": 300
+      },
+      "model_profile": "OPTIMUM",
+      "redaction": true,
+      "consolidate_after_session": false
+    },
+    {
+      "schema": "eie.wlink.mode/1",
+      "id": "F_UPLOAD_AND_FILL",
+      "name": "Upload and fill",
+      "input": [
+        "UPLOAD"
+      ],
+      "extraction_trigger": {
+        "type": "ON_DEMAND",
+        "pause_seconds": 8,
+        "n_segments": 12
+      },
+      "write_policy": "PROPOSE_FOR_BATCH_REVIEW",
+      "allow_ai_inferred": false,
+      "kinds": [
+        "NODE",
+        "HAZOP_ENTRY",
+        "CAUSE",
+        "CONSEQUENCE",
+        "SAFEGUARD_CLAIM",
+        "RECOMMENDATION",
+        "ACTION",
+        "PARKING_ITEM",
+        "PARTICIPANT_NOTE",
+        "HAZID_ENTRY",
+        "CUSTOM_ROW",
+        "LOPA_CANDIDATE"
+      ],
+      "review": {
+        "pass_after_session": true,
+        "require_quote": true
+      },
+      "budget": {
+        "max_usd": 5.0,
+        "max_requests": 300
+      },
+      "model_profile": "EVALUATION",
+      "redaction": true,
+      "consolidate_after_session": false
+    },
+    {
+      "schema": "eie.wlink.mode/1",
+      "id": "F_UPLOAD_AND_FILL",
+      "name": "Upload and fill",
+      "input": [
+        "UPLOAD"
+      ],
+      "extraction_trigger": {
+        "type": "ON_DEMAND",
+        "pause_seconds": 8,
+        "n_segments": 12
+      },
+      "write_policy": "PROPOSE_FOR_BATCH_REVIEW",
+      "allow_ai_inferred": false,
+      "kinds": [
+        "NODE",
+        "HAZOP_ENTRY",
+        "CAUSE",
+        "CONSEQUENCE",
+        "SAFEGUARD_CLAIM",
+        "RECOMMENDATION",
+        "ACTION",
+        "PARKING_ITEM",
+        "PARTICIPANT_NOTE",
+        "HAZID_ENTRY",
+        "CUSTOM_ROW",
+        "LOPA_CANDIDATE"
+      ],
+      "review": {
+        "pass_after_session": true,
+        "require_quote": true
+      },
+      "budget": {
+        "max_usd": 5.0,
+        "max_requests": 300
+      },
+      "model_profile": "OPTIMUM",
+      "redaction": false,
+      "consolidate_after_session": false
+    }
+  ]
+}

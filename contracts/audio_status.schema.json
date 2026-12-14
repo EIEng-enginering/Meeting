@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:audio_status:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.audio_status/1"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "case_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "chunk_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "total_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "last_seq": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 1999
+    },
+    "missing_seq_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "missing_seqs": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1999
+      },
+      "minItems": 0,
+      "maxItems": 200
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "first_seq": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1999
+          },
+          "last_seq": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1999
+          },
+          "start_offset_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "end_offset_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "chunks": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          }
+        },
+        "required": [
+          "first_seq",
+          "last_seq",
+          "start_offset_ms",
+          "end_offset_ms",
+          "chunks"
+        ],
+        "additionalProperties": true
+      },
+      "minItems": 0,
+      "maxItems": 2000
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "start_offset_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "end_offset_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "kind": {
+            "enum": [
+              "DECLARED",
+              "UNDECLARED"
+            ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "INTERRUPTED_BY_CALL",
+                  "MICROPHONE_UNAVAILABLE",
+                  "APP_RESTARTED",
+                  "USER_PAUSED",
+                  "PERMISSION_REVOKED",
+                  "STORAGE_FULL",
+                  "OTHER"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "start_offset_ms",
+          "end_offset_ms",
+          "duration_ms",
+          "kind",
+          "reason"
+        ],
+        "additionalProperties": true
+      },
+      "minItems": 0,
+      "maxItems": 2001
+    },
+    "declared_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gap_id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "start_offset_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "end_offset_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reason": {
+            "enum": [
+              "INTERRUPTED_BY_CALL",
+              "MICROPHONE_UNAVAILABLE",
+              "APP_RESTARTED",
+              "USER_PAUSED",
+              "PERMISSION_REVOKED",
+              "STORAGE_FULL",
+              "OTHER"
+            ]
+          }
+        },
+        "required": [
+          "gap_id",
+          "start_offset_ms",
+          "end_offset_ms",
+          "reason"
+        ],
+        "additionalProperties": true
+      },
+      "minItems": 0,
+      "maxItems": 500
+    },
+    "synthetic_only": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "session_id",
+    "case_id",
+    "chunk_count",
+    "total_bytes",
+    "total_ms",
+    "last_seq",
+    "missing_seq_count",
+    "missing_seqs",
+    "runs",
+    "gaps",
+    "declared_gaps",
+    "synthetic_only"
+  ],
+  "additionalProperties": true
+}

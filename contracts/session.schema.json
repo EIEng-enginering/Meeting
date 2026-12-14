@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:session:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.session/1"
+    },
+    "case_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "workshop_type": {
+      "enum": [
+        "BOARD",
+        "TEAM",
+        "PROJECT",
+        "CLIENT",
+        "OTHER",
+        "CUSTOM"
+      ]
+    },
+    "capture_source": {
+      "enum": [
+        "UPLOAD",
+        "TYPED_NOTE",
+        "AUDIO"
+      ]
+    },
+    "consent": {
+      "type": "object",
+      "properties": {
+        "announced_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(?:Z|\\+00:00)$"
+        },
+        "announced_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "text_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "participants_informed": {
+          "const": true
+        },
+        "audio_allowed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "announced_utc",
+        "announced_by",
+        "text_version",
+        "participants_informed",
+        "audio_allowed"
+      ],
+      "additionalProperties": true
+    },
+    "worksheet_definition_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "mode_profile": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "eie.wlink.mode/1"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "input": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "AUDIO",
+              "TYPED_NOTE",
+              "UPLOAD"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "extraction_trigger": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "ON_PAUSE",
+                "ON_TOPIC_CHANGE",
+                "EVERY_N_SEGMENTS",
+                "END_OF_SESSION",
+                "ON_DEMAND"
+              ]
+            },
+            "pause_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3600
+            },
+            "n_segments": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            }
+          },
+          "required": [
+            "type",
+            "pause_seconds",
+            "n_segments"
+          ],
+          "additionalProperties": true
+        },
+        "write_policy": {
+          "enum": [
+            "NONE",
+            "AUTO_WRITE_DRAFT",
+            "PROPOSE_FOR_TAP",
+            "PROPOSE_FOR_BATCH_REVIEW"
+          ]
+        },
+        "allow_ai_inferred": {
+          "type": "boolean"
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "NODE",
+              "HAZOP_ENTRY",
+              "CAUSE",
+              "CONSEQUENCE",
+              "SAFEGUARD_CLAIM",
+              "RECOMMENDATION",
+              "ACTION",
+              "PARKING_ITEM",
+              "PARTICIPANT_NOTE",
+              "HAZID_ENTRY",
+              "CUSTOM_ROW",
+              "LOPA_CANDIDATE"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "review": {
+          "type": "object",
+          "properties": {
+            "pass_after_session": {
+              "type": "boolean"
+            },
+            "require_quote": {
+              "const": true
+            }
+          },
+          "required": [
+            "pass_after_session",
+            "require_quote"
+          ],
+          "additionalProperties": true
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "max_usd": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "max_requests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "max_usd",
+            "max_requests"
+          ],
+          "additionalProperties": true
+        },
+        "model_profile": {
+          "enum": [
+            "INTERACTIVE",
+            "LOW_COST",
+            "OPTIMUM",
+            "MAXIMUM"
+          ]
+        },
+        "redaction": {
+          "const": true
+        },
+        "consolidate_after_session": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "name",
+        "input",
+        "extraction_trigger",
+        "write_policy",
+        "allow_ai_inferred",
+        "kinds",
+        "review",
+        "budget",
+        "model_profile",
+        "redaction",
+        "consolidate_after_session"
+      ],
+      "additionalProperties": true
+    },
+    "created_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(?:Z|\\+00:00)$"
+    },
+    "created_by_device": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "redaction": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "const": true
+        },
+        "map_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "enabled",
+        "map_id"
+      ],
+      "additionalProperties": true
+    },
+    "linked_workshop_session_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "PAUSED",
+        "CLOSED",
+        "FAILED"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "case_id",
+    "session_id",
+    "workshop_type",
+    "capture_source",
+    "consent",
+    "worksheet_definition_id",
+    "mode_profile",
+    "created_utc",
+    "created_by_device",
+    "redaction",
+    "linked_workshop_session_id",
+    "status"
+  ],
+  "additionalProperties": true
+}

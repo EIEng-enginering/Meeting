@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:session_request:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.session_request/1"
+    },
+    "case_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "workshop_type": {
+      "enum": [
+        "BOARD",
+        "TEAM",
+        "PROJECT",
+        "CLIENT",
+        "OTHER",
+        "CUSTOM"
+      ]
+    },
+    "capture_source": {
+      "enum": [
+        "UPLOAD",
+        "TYPED_NOTE",
+        "AUDIO"
+      ]
+    },
+    "consent": {
+      "type": "object",
+      "properties": {
+        "announced_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(?:Z|\\+00:00)$"
+        },
+        "announced_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "text_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "participants_informed": {
+          "const": true
+        },
+        "audio_allowed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "announced_utc",
+        "announced_by",
+        "text_version",
+        "participants_informed",
+        "audio_allowed"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema",
+    "case_id",
+    "session_id",
+    "workshop_type",
+    "capture_source",
+    "consent"
+  ],
+  "additionalProperties": true
+}

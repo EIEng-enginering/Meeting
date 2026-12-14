@@ -1,0 +1,100 @@
+{
+  "valid": [
+    {
+      "schema": "eie.wlink.audio_receipt/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "case_id": "11111111-1111-4111-8111-111111111111",
+      "seq": 0,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 960044,
+      "start_offset_ms": 0,
+      "duration_ms": 30000,
+      "codec": "audio/wav",
+      "received_utc": "2026-12-03T07:00:00Z",
+      "received_by_device": "11111111-1111-4111-8111-111111111111",
+      "status": "STORED",
+      "synthetic_only": true
+    },
+    {
+      "schema": "eie.wlink.audio_receipt/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "case_id": "11111111-1111-4111-8111-111111111111",
+      "seq": 0,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 960044,
+      "start_offset_ms": 0,
+      "duration_ms": 30000,
+      "codec": "audio/wav",
+      "received_utc": "2026-12-03T07:00:00Z",
+      "received_by_device": "11111111-1111-4111-8111-111111111111",
+      "status": "STORED",
+      "synthetic_only": true,
+      "future_extension": "ignored"
+    },
+    {
+      "schema": "eie.wlink.audio_receipt/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "case_id": "11111111-1111-4111-8111-111111111111",
+      "seq": 0,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 960044,
+      "start_offset_ms": 0,
+      "duration_ms": 30000,
+      "codec": "audio/wav",
+      "received_utc": "2026-12-03T07:00:00Z",
+      "received_by_device": "11111111-1111-4111-8111-111111111111",
+      "status": "STORED",
+      "synthetic_only": true,
+      "future_extension": {
+        "version": 2
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "schema": "eie.wlink.audio_receipt/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "case_id": "11111111-1111-4111-8111-111111111111",
+      "seq": 2000,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 960044,
+      "start_offset_ms": 0,
+      "duration_ms": 30000,
+      "codec": "audio/wav",
+      "received_utc": "2026-12-03T07:00:00Z",
+      "received_by_device": "11111111-1111-4111-8111-111111111111",
+      "status": "STORED",
+      "synthetic_only": true
+    },
+    {
+      "schema": "eie.wlink.audio_receipt/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "case_id": "11111111-1111-4111-8111-111111111111",
+      "seq": 0,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bytes": 960044,
+      "start_offset_ms": 0,
+      "duration_ms": 30000,
+      "codec": "audio/wav",
+      "received_utc": "2026-12-03T07:00:00Z",
+      "received_by_device": "11111111-1111-4111-8111-111111111111",
+      "status": "ACCEPTED",
+      "synthetic_only": true
+    },
+    {
+      "schema": "eie.wlink.audio_receipt/1",
+      "session_id": "22222222-2222-4222-8222-222222222222",
+      "case_id": "11111111-1111-4111-8111-111111111111",
+      "seq": 0,
+      "sha256": "bad",
+      "bytes": 960044,
+      "start_offset_ms": 0,
+      "duration_ms": 30000,
+      "codec": "audio/wav",
+      "received_utc": "2026-12-03T07:00:00Z",
+      "received_by_device": "11111111-1111-4111-8111-111111111111",
+      "status": "STORED",
+      "synthetic_only": true
+    }
+  ]
+}

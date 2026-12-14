@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:eie:wlink:audio_gap:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "eie.wlink.audio_gap/1"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "start_offset_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "end_offset_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "reason": {
+      "enum": [
+        "INTERRUPTED_BY_CALL",
+        "MICROPHONE_UNAVAILABLE",
+        "APP_RESTARTED",
+        "USER_PAUSED",
+        "PERMISSION_REVOKED",
+        "STORAGE_FULL",
+        "OTHER"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "session_id",
+    "start_offset_ms",
+    "end_offset_ms",
+    "reason"
+  ],
+  "additionalProperties": true
+}
