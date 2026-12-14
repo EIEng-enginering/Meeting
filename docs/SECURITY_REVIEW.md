@@ -37,6 +37,6 @@ A review by the developer (Claude) of the code, not an independent audit. Have s
 ## Added 2026-12-14: naming speakers
 
 - Runs on the PC; nothing new is sent or listened for on the network. The only new download is the voice model, checked by size and SHA-256 before use and again before loading.
-- Speaker names are encrypted like the transcript and deleted with the recording. No voice print is written to disk. The times of chosen and named lines are not encrypted.
+- Speaker names and numbers are encrypted like the transcript and deleted with the recording. No voice print is written to disk; while the transcript window is in use they are held in memory so lines are not listened to twice. The times of chosen and named lines are not encrypted.
 - A name is cleaned before it is stored, so it cannot forge a time stamp or a new line in a saved transcript or in what is sent to the AI.
 

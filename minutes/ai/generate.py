@@ -33,6 +33,7 @@ For every decision, action and open question give the time stamp and an exact qu
 A quote is one unbroken run of words copied exactly from one place, at least five words where possible, without the time stamps.
 The time is the stamp at the start of that line, for example A1 00:12:34.
 Some transcript lines begin with a name and a colon: the program matched that voice to a name, and it can be wrong.
+"Speaker 1", "Speaker 2" and so on each mean one voice whose name is not known.
 For a line with no name the speaker is unknown: never guess who said something. Leave the name and colon out of quotes.
 When a named speaker takes a task on themselves ("I will ..."), give that name as the owner.
 Give a short discussion summary for each agenda item, or for each topic if there is no agenda.

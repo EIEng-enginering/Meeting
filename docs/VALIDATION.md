@@ -6,8 +6,8 @@ All meetings, names and words used in the checks are invented. Nothing was sent 
 
 | Check | Result |
 |---|---|
-| PC automated tests | 45 of 45 pass (13 of them for naming speakers) |
-| Whole program, one run: stand-in phone over the secure link, real speech engine, real voice model, the program's own buttons, stand-in AI, Word and PDF | 48 of 48 pass |
+| PC automated tests | 49 of 49 pass (17 of them for naming and numbering speakers) |
+| Whole program, one run: stand-in phone over the secure link, real speech engine, real voice model, the program's own buttons, stand-in AI, Word and PDF | 51 of 51 pass |
 | PC hard cases (long meetings, awkward input, export, data safety, attacks on the phone link) | 62 of 62 pass (first run: 49 pass, 13 fail) |
 | Every PC window, light and dark | photographed: `docs\validation\before` and `after` |
 | Built Windows program | passes its self test, starts and closes |
@@ -53,8 +53,8 @@ Checked with invented meetings spoken by computer voices; figures are in `SPEAKE
 1. Close EIE Minutes and open it again.
 2. Make a new meeting and add the attendees' names. Start the phone link and **scan the QR code again**, so the phone gets the new recording notice (it mentions voices).
 3. Record. Each person says "My name is ..." and another sentence, then talk normally for a few minutes.
-4. Press **Open transcript**, wait for the words, then press **Who is speaking?**
-5. Check the names and lines, press **Play** on each, then **Name the speakers**.
+4. Press **Open transcript** and wait for the words. Lines are labelled Speaker 1, Speaker 2 and so on by themselves: count whether the number of speakers is right.
+5. Press **Who is speaking?**, press **Play** on each voice, type the names over the numbers, then **Name the speakers**.
 6. Listen to a few named lines and count how many are wrong.
 
 Not yet checked: real voices, a real room, a long meeting, and two people who sound alike.

@@ -7,7 +7,8 @@ Transcripts are kept in the SEPARATE phone-session store (`<case_id>.wlink.sqlit
 * `s4_transcript_correction`: a person's corrected wording for one segment, who and when and an optional reason. The latest correction is what is
   shown; every earlier one and the engine's original stay readable. Reverting is itself a recorded correction.
 Who is speaking (see speakers.py) is kept beside the words, by stretch of time, so it survives a new transcription:
-* `s4_speaker_sample`: what a PERSON decided about a stretch: this is Sam (which also serves as a sample of Sam's voice), or nobody in particular;
+* `s4_speaker_sample`: what a PERSON decided about a stretch: this is Sam (which also serves as a sample of Sam's voice), or nobody in particular; rows marked `learnt:` are
+  further lines of a voice just named, used only to recognise it;
 * `s4_speaker_match`: the name the program matched to a line by its voice ('' when it was not sure). No voice print is ever stored.
 
 A new transcription of the same audio is a NEW run; the older run is kept but no longer shown: a run is current until a later run covers any of the same
@@ -388,8 +389,26 @@ def set_speaker(store, sid: str, start_ms: int, end_ms: int, name, actor: str) -
         store.event('speaker_set', {'session_id': sid, 'start_ms': start_ms}, db)
 
 
+_LEARNT = 'learnt:'      # marks a line used to learn a named voice, which nobody checked one by one: it is not a person's choice for that line
+
+
+def learn_voice(store, sid: str, spans, name: str, actor: str) -> None:
+    """More lines of a voice a person has just named, so that it is recognised better. They are still labelled by voice, not by the person."""
+    _guard()
+    sid, name = uid(sid), clean_name(name)
+    if not name or not isinstance(actor, str) or not actor.strip():
+        raise LinkError(400, 'INVALID_SPEAKER')
+    with store.connect() as db:
+        init(db)
+        db.execute('BEGIN IMMEDIATE')
+        if db.execute('SELECT 1 FROM capture_session WHERE id=?', (sid,)).fetchone() is None:
+            return
+        for start, end in spans:
+            db.execute('INSERT INTO s4_speaker_sample VALUES(?,?,?,?,?,?)', (sid, int(start), int(end), store.vault.seal_text(name), _LEARNT + actor.strip(), now()))
+
+
 def speaker_samples(store) -> list[dict]:
-    """Every decision a person made in this meeting, in the order made."""
+    """The lines voices are learnt from, in the order given: those a person chose, and others of the same voice (see learn_voice)."""
     with store.connect() as db:
         init(db)
         rows = db.execute('SELECT session_id,start_ms,end_ms,name FROM s4_speaker_sample ORDER BY rowid').fetchall()
@@ -446,7 +465,8 @@ def _add_speakers(store, sid: str, items: list[dict]) -> None:
     """Puts `who` (name or ''), `who_by` ('person', 'voice' or '') and `who_tried` on every transcript line."""
     with store.connect() as db:
         init(db)
-        person = db.execute('SELECT start_ms,end_ms,name FROM s4_speaker_sample WHERE session_id=? ORDER BY rowid', (sid,)).fetchall()
+        person = db.execute('SELECT start_ms,end_ms,name FROM s4_speaker_sample WHERE session_id=? AND actor NOT LIKE ? ORDER BY rowid',
+                            (sid, _LEARNT + '%')).fetchall()
         voice = db.execute('SELECT start_ms,end_ms,name FROM s4_speaker_match WHERE session_id=? ORDER BY start_ms', (sid,)).fetchall()
     starts = [v[0] for v in voice]
     longest = max((v[1] - v[0] for v in voice), default=0)
@@ -524,7 +544,7 @@ def _local(utc: str) -> str:
         return str(utc)[:19]
 
 
-NAMES_NOTE = 'Names before a line say who was speaking, as matched by voice on this PC. They can be wrong.'
+NAMES_NOTE = 'The name or speaker number before a line says who was speaking, as worked out by voice on this PC. It can be wrong.'
 
 
 def _state(untranscribed: int, stale: int, lost: int) -> str:

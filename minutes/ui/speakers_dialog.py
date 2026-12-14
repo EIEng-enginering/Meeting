@@ -1,5 +1,6 @@
-"""Who is speaking: choose, for each person, a line where they are talking. Accepting saves those choices; the transcript window then
-matches the other lines. Every name is confirmed here by a person: introductions found in the words are only offered."""
+"""Who is speaking: put names to the voices. Each voice the program has grouped ("Speaker 1") is listed with a line where it is talking, and
+introductions heard in the words fill in the name. A person confirms or types every name; accepting saves those choices and the transcript
+window then matches the other lines."""
 from __future__ import annotations
 
 from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QHBoxLayout, QHeaderView, QPushButton, QTableWidget, QVBoxLayout, QWidget)
@@ -9,6 +10,8 @@ from ..link import speakers
 from ..link.transcript_review import ReviewError
 from ..link.transcript_store import clean_name
 from .common import Task, apply_style, ask, note, primary, styled, tell
+
+SAMPLES_PER_VOICE = 8                                      # how many of a voice's longest lines are used to learn it when it is given a name
 
 
 def _stamp(ms: int) -> str:
@@ -26,9 +29,9 @@ class SpeakersDialog(QDialog):
         self.setWindowTitle('Who is speaking?')
         self.resize(880, 520)
         root = QVBoxLayout(self)
-        root.addWidget(note('At the start of the meeting, ask each person to say their name and a sentence or two. Then, for each person, choose a '
-                            'line where they are talking and press Play to make sure it is them. The program finds their other lines by voice. Add everyone who '
-                            'speaks: somebody left off this list can be given another person\'s name.'))
+        root.addWidget(note('Each voice the program has told apart is listed as "Speaker 1", "Speaker 2" and so on. Press Play to hear it, then type the '
+                            'person\'s name over the number: all their lines change. Names said in introductions are filled in for you to check. To name '
+                            'somebody who is not listed, press Add a person and choose a line where they are talking.'))
         self.problem_row = styled(QWidget(), strip='warn')
         row = QHBoxLayout(self.problem_row)
         self.problem_text = note('')
@@ -65,26 +68,41 @@ class SpeakersDialog(QDialog):
         self.show_problem()
 
     # ------------------------------------------------------------------------------------------------ filling
+    @staticmethod
+    def speech_of(items) -> list[dict]:
+        return [i for i in items if i['kind'] == 'SEGMENT' and i['text'].strip() and 'NON_SPEECH_MARKER' not in i['flags']]
+
     def fill(self) -> None:
-        items = self.review.timeline(self.session_id)
-        spoken = [i for i in items if i['kind'] == 'SEGMENT' and i['text'].strip() and 'NON_SPEECH_MARKER' not in i['flags']]
+        spoken = self.speech_of(self.review.timeline(self.session_id))
         self.lines = spoken
         self.attendees = self.review.attendee_names()
         chosen: dict = {}
         for sample in self.review.speaker_samples():
-            if sample['name']:
+            if sample['name'] and not speakers.is_label(sample['name']):
                 chosen.setdefault(sample['name'], sample)
         for name, sample in chosen.items():
             line = None
             if sample['session_id'] == self.session_id:
                 line = next((i for i in spoken if i['start_ms'] == sample['start_ms']), None)
             self.add_person(name, line, original=name)
+        voices: dict = {}                                  # "Speaker 2" -> its lines in this recording
+        for item in spoken:
+            if speakers.is_label(item.get('who', '')):
+                voices.setdefault(item['who'], []).append(item)
         used = {name.lower() for name in chosen}
         for name, line in speakers.suggestions(spoken, self.attendees):
-            if name.lower() not in used:
+            if name.lower() in used:
+                continue
+            label = line.get('who', '')
+            if label in voices:                            # the introduction was said by this voice: offer the name for all of it
+                self.add_person(name, line, original=label)
+                del voices[label]
+            else:
                 self.add_person(name, line)
-                used.add(name.lower())
-        while self.table.rowCount() < 2:
+            used.add(name.lower())
+        for label in sorted(voices, key=speakers.number_of):
+            self.add_person(label, max(voices[label], key=lambda i: i['end_ms'] - i['start_ms']), original=label)
+        if not self.table.rowCount():
             self.add_person()
 
     def add_person(self, name: str = '', line: dict | None = None, *, original: str = '') -> None:
@@ -97,7 +115,8 @@ class SpeakersDialog(QDialog):
         who.lineEdit().setPlaceholderText('Name')
         who.setProperty('original', original)
         where = QComboBox()
-        where.addItem('Already chosen (keep it)' if original else 'Choose a line…', None)
+        voice = speakers.is_label(original)
+        where.addItem('Already chosen (keep it)' if original and not voice else 'Choose a line…', None)
         early = [i for i in self.lines if i['start_ms'] <= speakers.INTRODUCTIONS_WITHIN_MS]
         if line is not None and line not in early:
             early.append(line)
@@ -111,6 +130,7 @@ class SpeakersDialog(QDialog):
         listen.setAutoDefault(False)
         remove = QPushButton('Remove')
         remove.setAutoDefault(False)
+        remove.setEnabled(not voice)                       # a voice the program found is named, not removed
         listen.clicked.connect(lambda _=False, box=where: self.listen(box))
         remove.clicked.connect(lambda _=False, box=who: self.remove_person(box))
         for column, widget in enumerate((who, where, listen, remove)):
@@ -162,36 +182,54 @@ class SpeakersDialog(QDialog):
         self.task = Task(self, work, done, self.problem_text.setText)
 
     # ------------------------------------------------------------------------------------------------ saving
+    def lines_of_voice(self, label: str) -> list[tuple]:
+        """[(session, start, end)] of the longest lines of a voice, across every recording of this meeting."""
+        found = []
+        for audio in self.review.audio_sessions():
+            sid = audio['session_id']
+            found += [(sid, i['start_ms'], max(i['end_ms'], i['start_ms'] + 1)) for i in self.speech_of(self.review.timeline(sid)) if i.get('who') == label]
+        return sorted(found, key=lambda x: x[1] - x[2])[:SAMPLES_PER_VOICE]
+
     def accept(self) -> None:
         people, spans = [], []
         for who, where in self.rows():
             name, original, span = clean_name(who.currentText()), who.property('original'), where.currentData()
-            changed = span is not None and (not original or where.currentIndex() != where.property('first'))
+            voice = speakers.is_label(original)
             if not name:
                 if original or span is not None:
                     tell(self, 'Who is speaking?', 'Type a name for each person, or press Remove.')
                     return
                 continue
+            if voice and name == original:
+                continue                                   # not named yet: nothing to save
             if not original and span is None:
                 tell(self, 'Who is speaking?', f'Choose a line where {name} is talking, or press Remove.')
                 return
+            changed = span is not None and (voice or not original or where.currentIndex() != where.property('first'))
             if changed:
                 spans.append(tuple(span))
             people.append((name, original, tuple(span) if changed else None))
         if len(spans) != len(set(spans)):
             tell(self, 'Who is speaking?', 'Two people have the same line. Choose a different line for one of them.')
             return
-        if len({name for name, _, _ in people}) < 2:
-            tell(self, 'Who is speaking?', 'Name at least two people, each with a different name.')
-            return
         try:
             for name in self.removed:
                 self.review.remove_speaker(name)
+            samples = {original: self.lines_of_voice(original) for name, original, _ in people if speakers.is_label(original)}
+            renamed = [(f'being renamed {n}', name, original) for n, (name, original, _) in enumerate(people) if original and name != original]
+            for held, _, original in renamed:              # in two steps, so that two names can be swapped
+                self.review.rename_speaker(original, held)
+            for held, name, _ in renamed:
+                self.review.rename_speaker(held, name)
             for name, original, span in people:
-                if original and name != original:
-                    self.review.rename_speaker(original, name)
                 if span is not None:
                     self.review.set_speaker(self.session_id, span[0], span[1], name)
+                if not speakers.is_label(name):
+                    by_session: dict = {}
+                    for sid, start, end in samples.get(original, []):
+                        by_session.setdefault(sid, []).append((start, end))
+                    for sid, spans_of_voice in by_session.items():
+                        self.review.learn_voice(sid, spans_of_voice, name)
         except ReviewError as exc:
             tell(self, 'Who is speaking?', str(exc), warning=True)
             return

@@ -6,10 +6,10 @@
 - Audio of a meeting, only while a person presses Start recording on the phone.
 - Typed notes, the written transcript, corrections, the minutes, and meeting details such as names of people attending.
 - The name of the person who announced the recording, and when.
-- If you use **Who is speaking?**: the names you give, the stretch of recording you chose for each person, and the name put on each transcript line.
+- If the voice model has been downloaded: a speaker number or name on each transcript line. If you use **Who is speaking?**, also the names you give and the stretches of recording they were learnt from.
 
 ## Telling voices apart
-To name who is speaking, the program compares voices in the recording, on the PC only. The numbers that describe a voice are worked out when needed and are not saved. A name matched by voice is a guess: it can be wrong and you can change it. Comparing voices may count as handling biometric information where you are: check before using it.
+Once the voice model has been downloaded, opening a transcript compares the voices in the recording, on the PC only, and labels them "Speaker 1", "Speaker 2" and so on, or with the names you gave. You do not have to press anything for this to happen. The numbers that describe a voice are worked out when needed and are not saved. A label or name matched by voice is a guess: it can be wrong and you can change it. Comparing voices may count as handling biometric information where you are: check before using it.
 
 ## Where it is kept
 - On the phone: until the PC confirms it has an exact copy; then the phone deletes its audio.

@@ -51,3 +51,18 @@ A voice must score 0.40 (not the 0.30 of the trial) and a line needs at least 1 
 | Left without a name | 7% | 7% | 18% |
 
 **Somebody who never introduced themselves** is the weak point. With one person left off the list, their lines were given another person's name 8%, 2% and 64% of the time in the three meetings. Hence the instruction to add everyone. In the six-person test three of the voices are the other three re-pitched, so they are unusually alike; real people should do better, but this has not been measured.
+
+## Numbering voices by themselves (14 December 2026)
+
+The program now groups lines that sound alike and labels them Speaker 1, Speaker 2 and so on, with nobody named. Lines of 1.5 seconds or more are grouped (two groups join while their lines average 0.45 alike); a voice needs 4 seconds of speech to get a number; shorter lines join the nearest voice by the same rule as for names.
+
+Measured on the same three meetings, using the program's own transcript lines:
+
+| | 3 people, quiet | 3 people, noisy room | 6 people, noisy room |
+|---|---|---|---|
+| Voices found | 3 | 3 | 6 |
+| Lines under the right number | 94% | 93% | 80% |
+| Lines under a wrong number | 0% | 0% | 3% |
+| Left as "Speech" | 6% | 7% | 17% |
+
+At 0.40 alike or lower the six voices collapsed into three, so the figure matters and may need changing once real voices have been tried. These are computer voices: expect real meetings to do worse, mainly by splitting one person into two or merging two similar voices.

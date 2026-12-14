@@ -76,6 +76,9 @@ def make_transcript_dialog(review, parent=None, session_id: str | None = None, p
             self.choose_removal = self.ask_what_to_remove
             self.live = live
             self.naming = None
+            self.naming_worker = None
+            self.naming_thread = None
+            self.name_again = False
             self.quiet_naming = False
             self.paused_live = None
             self.seen_version = None
@@ -225,6 +228,7 @@ def make_transcript_dialog(review, parent=None, session_id: str | None = None, p
             self.speakers_btn.clicked.connect(self.show_speakers)
             self.line_who.activated.connect(self.line_named)
             self.reload()
+            QTimer.singleShot(0, self.name_waiting_lines)       # words that are already there are labelled when the window opens
             self.timer = QTimer(self)
             self.timer.timeout.connect(self.follow)
             self.timer.start(2000)
@@ -439,8 +443,7 @@ def make_transcript_dialog(review, parent=None, session_id: str | None = None, p
             self.line_who.clear()
             if seg:
                 names = self.guard(self.review.speaker_names) or []
-                if seg.get('who') and seg['who'] not in names:
-                    names.append(seg['who'])
+                names += sorted({i['who'] for i in self.items if i['kind'] == 'SEGMENT' and i.get('who')} - set(names))
                 self.line_who.addItem('Let the program decide', ('auto', None))
                 self.line_who.addItem('Not sure', ('name', ''))
                 for name in names:
@@ -483,50 +486,74 @@ def make_transcript_dialog(review, parent=None, session_id: str | None = None, p
             if not sid or self.busy():
                 return
             from ..ui.speakers_dialog import SpeakersDialog
+            self.stop_naming()
             dialog = SpeakersDialog(self.review, sid, play=self.play_at, parent=self)
             accepted = dialog.exec()
             self.stop_playing()
             if accepted:
                 self.load_session()
                 self.start_naming()
+            else:
+                self.name_waiting_lines()
 
         def start_naming(self, *, only_new: bool = False) -> None:
-            if self.busy():
-                return
-            if len(self.guard(self.review.speaker_names) or []) < 2:
-                self.who_text.setText('Name at least two people and the program will find their other lines.')
+            """Labels the lines by voice on its own thread. It only writes speaker labels, so it locks nothing."""
+            if self.naming_thread is not None:
+                self.name_again = True                # new words or a new choice arrived while it was working
                 return
             job = self.guard(self.review.naming_job, only_new=only_new)
             if job is None:
                 return
             self.quiet_naming = only_new
             self.naming = job
-            self.worker = Worker(job)
-            self.thread = QThread(self)
-            self.worker.moveToThread(self.thread)
-            self.thread.started.connect(self.worker.run)
-            self.worker.progress.connect(lambda i, n: self.who_text.setText(f'Matching voices: line {i} of {n}…'))
-            self.worker.finished.connect(self.naming_done)
-            self.who_text.setText('Matching voices…')
-            self.thread.start()
-            self.update_buttons()
+            self.naming_worker = Worker(job)
+            self.naming_thread = QThread(self)
+            self.naming_worker.moveToThread(self.naming_thread)
+            self.naming_thread.started.connect(self.naming_worker.run)
+            self.naming_worker.progress.connect(self.naming_progress)
+            self.naming_worker.finished.connect(self.naming_done)
+            if not only_new:
+                self.who_text.setText('Working out who is speaking…')
+            self.naming_thread.start()
+
+        def naming_progress(self, done, total) -> None:
+            self.who_text.setText(f'Working out who is speaking: line {done} of {total}…')
+
+        def stop_naming(self) -> None:
+            """Stops the labelling and waits, so that it cannot write over a choice about to be made."""
+            self.name_again = False
+            if self.naming_thread is None:
+                return
+            self.naming_worker.stop = True
+            self.naming_thread.quit()
+            self.naming_thread.wait(30000)
+            self.naming_thread = None
+            self.naming_worker = None
 
         def naming_done(self, _done, error) -> None:
-            self.end_thread()
+            if self.naming_worker is None or self.sender() is not self.naming_worker:
+                return                                # a run that was stopped
             counts = self.naming.counts
-            row = self.table.currentRow()
-            typing = self.editing()                   # do not wipe a correction being typed
-            if not typing:
+            self.naming_thread.quit()
+            self.naming_thread.wait(5000)
+            self.naming_thread = None
+            self.naming_worker = None
+            if not self.busy() and not self.editing():          # do not wipe a correction being typed
+                row, bar = self.table.currentRow(), self.table.verticalScrollBar()
+                position = bar.value()
                 self.load_session(verify=False)
                 if 0 <= row < self.table.rowCount():
                     self.table.selectRow(row)
+                bar.setValue(position)
             if error:
                 self.who_text.setText(error)
-            elif counts and not (self.quiet_naming and not counts['lines']):
-                self.who_text.setText(f"Names put on {counts['named']} line(s); {counts['not_sure']} not clear. Matched by voice: check before relying on it.")
-            else:
+            elif counts and counts['lines']:
+                self.who_text.setText(f"{counts['speakers']} voice(s) on {counts['named']} line(s); {counts['not_sure']} not clear. Worked out by voice: check before relying on it.")
+            elif not self.quiet_naming:
                 self.who_text.setText('')
-            self.update_buttons()
+            if self.name_again:
+                self.name_again = False
+                self.start_naming(only_new=True)
 
         def end_thread(self) -> None:
             if self.thread is not None:
@@ -695,10 +722,12 @@ def make_transcript_dialog(review, parent=None, session_id: str | None = None, p
 
         def name_waiting_lines(self) -> None:
             """New words for a meeting whose speakers are already named get their names by themselves."""
-            if self.busy() or not self.review.names_waiting(self.items):
+            if not self.review.names_waiting(self.items):
                 return
-            if len(self.guard(self.review.speaker_names) or []) >= 2 and self.review.speaker_problem() is None:
+            if self.review.speaker_problem() is None:
                 self.start_naming(only_new=True)
+            else:
+                self.who_text.setText('To label who is speaking, press Who is speaking? and download the voice model.')
 
         # ---------------------------------------------------------------------------------------- playback and export
         def play(self) -> None:
@@ -762,8 +791,14 @@ def make_transcript_dialog(review, parent=None, session_id: str | None = None, p
             incomplete = bool(result['untranscribed_ms'] or result['stale'])
             self.say(f"Saved {result['sessions']} session(s). {result['state']}", incomplete)
 
+        def done(self, result: int) -> None:
+            self.timer.stop()
+            self.stop_naming()                    # a thread still running when the window is thrown away would crash the program
+            super().done(result)
+
         def closeEvent(self, event) -> None:
             self.timer.stop()
+            self.stop_naming()
             if self.worker is not None:
                 self.worker.stop = True
             if self.thread is not None:

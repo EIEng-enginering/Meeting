@@ -81,10 +81,58 @@ class Speakers(unittest.TestCase):
         self.assertEqual(self.names(), ["Sam", "Priya", "Priya", "Sam", "", ""])    # a stranger, and a remark too short to judge
         self.assertEqual((counts["named"], counts["not_sure"]), (2, 2))
 
-    def test_one_person_is_not_enough(self):
+    def test_voices_nobody_has_named_are_numbered_in_the_order_they_speak(self):
+        counts = speakers.name_lines(self.store, FakePrinter())
+        # the visitor said too little to be counted as a voice, and the last remark is too short to judge
+        self.assertEqual(self.names(), ["Speaker 1", "Speaker 2", "Speaker 2", "Speaker 1", "", ""])
+        self.assertEqual((counts["speakers"], counts["named"], counts["not_sure"]), (2, 4, 2))
+        self.assertEqual(ts.speaker_names(self.store), [])                            # a number is not a person somebody named
+        self.assertIn("] Speaker 2: The crane is booked.", ts.text_of_session(self.store, self.sid))
+
+    def test_one_named_person_and_the_rest_numbered(self):
         choose(self.store, self.sid, 0, "Sam")
-        with self.assertRaises(speakers.SpeakerError):
-            speakers.name_lines(self.store, FakePrinter())
+        speakers.name_lines(self.store, FakePrinter())
+        self.assertEqual(self.names(), ["Sam", "Speaker 1", "Speaker 1", "Sam", "", ""])
+
+    def test_a_voice_keeps_its_number_as_more_of_the_meeting_arrives(self):
+        store, sid, run, transcript = build(self.root, [(PRIYA, 5, "One."), (SAM, 3, "Two."), (SAM, 3, "Three."), (SAM, 3, "Four.")])
+        speakers.name_lines(store, FakePrinter())
+        self.assertEqual([i["who"] for i in speech(store, sid)], ["Speaker 1", "Speaker 2", "Speaker 2", "Speaker 2"])
+        ts.rename_speaker(store, "Speaker 1", "Speaker 7")                            # any number a voice already has is the one it keeps
+        speakers.name_lines(store, FakePrinter())
+        self.assertEqual([i["who"] for i in speech(store, sid)][:2], ["Speaker 7", "Speaker 2"])
+
+    def test_choosing_a_number_for_a_line_is_kept_and_teaches_no_voice(self):
+        speakers.name_lines(self.store, FakePrinter())
+        choose(self.store, self.sid, 4, "Speaker 2")                                  # the visitor's line, put under Speaker 2 by a person
+        speakers.name_lines(self.store, FakePrinter())
+        self.assertEqual(self.names(), ["Speaker 1", "Speaker 2", "Speaker 2", "Speaker 1", "Speaker 2", ""])
+        self.assertEqual(speakers.voice_prints(self.store, FakePrinter(), None, None, {}), {})
+
+    def test_typing_a_name_over_a_number_on_the_screen_names_all_its_lines(self):
+        from PySide6.QtWidgets import QApplication
+        from minutes.link.transcript_review import TranscriptReview
+        from minutes.ui.speakers_dialog import SpeakersDialog
+        QApplication.instance() or QApplication([])
+        store, sid, *_ = build(self.root, [(SAM, 3, "The crane is booked."), (PRIYA, 3, "I will send the figures."),
+                                           (PRIYA, 3, "And the drawings."), (SAM, 3, "Thank you.")])
+        speakers.name_lines(store, FakePrinter())
+        session = type("S", (), {"case_id": store.case_id, "case_title": "Invented", "actor": "tester", "lock": object(), "consent": None})()
+        review = TranscriptReview(lambda: session, self.root / "sessions", self.root / "engine.json")
+        dialog = SpeakersDialog(review, sid)
+        self.assertEqual([who.currentText() for who, _ in dialog.rows()], ["Speaker 1", "Speaker 2"])
+        dialog.accept()                                                               # pressed with nothing typed: nothing changes
+        self.assertEqual(review.speaker_samples(), [])
+        dialog = SpeakersDialog(review, sid)
+        dialog.rows()[1][0].setCurrentText("Priya")
+        dialog.accept()
+        self.assertEqual([i["who"] for i in speech(store, sid)], ["Speaker 1", "Priya", "Priya", "Speaker 1"])
+        # only the line the person was shown counts as their choice; the other is still the program's guess from the voice
+        self.assertEqual(sorted(i["who_by"] for i in speech(store, sid) if i["who"] == "Priya"), ["person", "voice"])
+        speakers.name_lines(store, FakePrinter())                                     # and it stays that way when matched again
+        self.assertEqual([i["who"] for i in speech(store, sid)], ["Speaker 1", "Priya", "Priya", "Speaker 1"])
+        dialog = SpeakersDialog(review, sid)
+        self.assertEqual([who.currentText() for who, _ in dialog.rows()], ["Priya", "Speaker 1"])
 
     def test_a_persons_choice_is_never_overwritten_and_can_be_handed_back(self):
         self.name_two()
@@ -161,7 +209,7 @@ class Speakers(unittest.TestCase):
         job = NamingJob(store, self.root, False)
         with mock.patch.object(speakers, "VoicePrinter", lambda data_root: FakePrinter()):
             job.run(cancel=lambda: False, progress=lambda done, total, _run: seen.append((done, total)))
-        self.assertEqual((job.counts["named"], seen), (60, [(50, 60)]))
+        self.assertEqual((job.counts["named"], seen), (60, [(50, 62)]))
 
     def test_introductions_are_only_offered_when_the_name_is_clear(self):
         lines = [{"start_ms": i * 1000, "text": text} for i, text in enumerate([

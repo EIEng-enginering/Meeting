@@ -116,15 +116,15 @@ class TranscribeJob:
 class NamingJob:
     """Matches voices to names; safe to run on a worker thread, like TranscribeJob."""
 
-    def __init__(self, store, data_root, only_new: bool) -> None:
-        self.store, self.data_root, self.only_new = store, data_root, only_new
+    def __init__(self, store, data_root, only_new: bool, cache: dict | None = None) -> None:
+        self.store, self.data_root, self.only_new, self.cache = store, data_root, only_new, cache
         self.counts: dict = {}
 
     def run(self, *, cancel=None, progress=None) -> list:
         report = None if progress is None else (lambda done, total: progress(done, total, None))   # the same shape as transcribing
         try:
             printer = speakers.VoicePrinter(self.data_root)
-            self.counts = speakers.name_lines(self.store, printer, only_new=self.only_new, cancel=cancel, progress=report)
+            self.counts = speakers.name_lines(self.store, printer, only_new=self.only_new, cancel=cancel, progress=report, cache=self.cache)
         except speakers.SpeakerError as exc:
             raise ReviewError(str(exc)) from exc
         except Exception as exc:                     # say what failed, in the words of this job
@@ -264,6 +264,12 @@ class TranscriptReview:
         except LinkError as exc:
             raise ReviewError(f'Could not save the name ({exc.code}).') from exc
 
+    def learn_voice(self, session_id: str, spans, name: str) -> None:
+        try:
+            ts.learn_voice(self.store(), session_id, spans, name, self._actor())
+        except LinkError as exc:
+            raise ReviewError(f'Could not save the name ({exc.code}).') from exc
+
     def rename_speaker(self, old: str, new: str) -> None:
         try:
             ts.rename_speaker(self.store(), old, new)
@@ -277,16 +283,18 @@ class TranscriptReview:
         why = self.speaker_problem()
         if why:
             raise ReviewError(why)
-        return NamingJob(self.store(), self.data_root(), only_new)
+        if not hasattr(self, 'voice_cache'):
+            self.voice_cache: dict = {}                  # voice prints, in memory only, so lines are not listened to twice
+        return NamingJob(self.store(), self.data_root(), only_new, self.voice_cache)
 
     def names_waiting(self, items) -> bool:
-        """Are there lines that have not been compared with the named people yet?"""
+        """Are there lines that have not been listened to for who is speaking yet?"""
         return any(i['kind'] == 'SEGMENT' and not i['who_tried'] and not i.get('stale') and i['text'].strip() and 'NON_SPEECH_MARKER' not in i['flags'] for i in items)
 
     def name_new_lines(self) -> None:
-        """Before the transcript is saved: put names on any lines that arrived since. Saving never fails because of this."""
+        """Before the transcript is saved: label any lines that arrived since. Saving never fails because of this."""
         try:
-            if len(self.speaker_names()) >= 2 and self.speaker_problem() is None:
+            if self.speaker_problem() is None:
                 self.naming_job(only_new=True).run()
         except (ReviewError, LinkError, OSError):
             pass

@@ -116,6 +116,8 @@ for seq, piece in enumerate(pieces):
         check('a declared interruption is accepted', g == 201, g)
         offset += 15000
     sent.append(post(seq, offset, piece))
+    if seq == len(pieces) // 2:
+        window.transcript_btn.click()
     offset += len(piece) // 32
     pump(seconds=1.5)
     if first_words is None and any(i['kind'] == 'SEGMENT' for i in ts.timeline(store, sid)):
@@ -132,12 +134,16 @@ heard = ' '.join(i['text'].lower() for i in segs)
 check('the words are the ones spoken', all(w in heard for w in ('concrete', 'drawings', 'budget', 'access road')), heard[:600])
 
 # ---------------- 4 transcript window
-window.transcript_btn.click(); pump(seconds=1)
 dlg = window.transcript_dialog
+pump(lambda: dlg.naming_thread is None and all(i['who_tried'] for i in ts.timeline(store, sid) if i['kind'] == 'SEGMENT' and i['text'].strip()), 120)
+def voices():
+    return sorted({i['who'] for i in ts.timeline(store, sid) if i['kind'] == 'SEGMENT' and i['who']})
+check('speakers are numbered by themselves, with nothing pressed', voices() == ['Speaker 1', 'Speaker 2', 'Speaker 3'], (voices(), dlg.who_text.text()))
+shot(dlg, 'numbered')
 dlg.resize(1150, 760)
 check('transcript window opens with the lines', dlg is not None and dlg.table.rowCount() >= len(segs))
 dlg.transcribe_btn.click()
-ok = pump(lambda: dlg.thread is None, 600)
+ok = pump(lambda: dlg.thread is None and dlg.naming_thread is None, 600)
 segs = [i for i in ts.timeline(store, sid) if i['kind'] == 'SEGMENT']
 check('careful second pass runs from its button', ok and len(segs) > 30, dlg.message.text() if hasattr(dlg, 'message') else '')
 
@@ -151,10 +157,10 @@ def run_speakers(self):
     return self.result()
 sd.SpeakersDialog.exec = run_speakers
 dlg.speakers_btn.click()
-ok = pump(lambda: dlg.thread is None, 200)
+ok = pump(lambda: dlg.thread is None and dlg.naming_thread is None, 200)
 segs = [i for i in ts.timeline(store, sid) if i['kind'] == 'SEGMENT']
 named = [i for i in segs if i['who']]
-check('introductions are offered for all three people', [n for n, has in seen['offered'] if has] == ['Sam Fuller', 'Priya Nair', 'Tom Baker'] and not seen['problem'], seen)
+check('introductions are offered as names for all three voices', [n for n, has in seen['offered'] if has] == ['Sam Fuller', 'Priya Nair', 'Tom Baker'] and len(seen['offered']) == 3 and not seen['problem'], seen)
 check('Name the speakers runs and reports (real voice model)', ok and bool(named), f'{len(named)} of {len(segs)}; {dlg.who_text.text()}')
 # score against who really spoke
 saved_argv = sys.argv; sys.argv = ['x', r'D:\EIE_Minutes\trial\speakers', r'D:\EIE_Minutes\data\engine']
@@ -179,6 +185,8 @@ def score(label):
     return c
 result = score('per line')
 check('names are right far more often than wrong', result['wrong'] <= 0.05 * sum(result.values()), dict(result))
+check('no numbered speaker is left once all three are named', not [i['who'] for i in ts.timeline(store, sid) if i.get('who', '').startswith('Speaker ')], voices())
+check('only the lines shown to the person count as their choice', sum(i.get('who_by') == 'person' for i in ts.timeline(store, sid)) == 3)
 check('each introduction carries the right name', all(i['who'].split()[0] in i['text'] for i in segs if 'my name is' in i['text'].lower()))
 shot(dlg, 'transcript')
 
@@ -195,8 +203,8 @@ dlg.table.selectRow(row); dlg.corrected.setPlainText(original + ' Checked by Sam
 dlg.table.selectRow(row)
 index = dlg.line_who.findText('Priya Nair'); dlg.line_who.setCurrentIndex(index); dlg.line_named(); pump()
 check('change who one line is by', dlg.table.item(row, 1).text().startswith('Priya Nair'), dlg.table.item(row, 1).text())
-dlg.table.selectRow(row); dlg.line_who.setCurrentIndex(0); dlg.line_named(); pump(lambda: dlg.thread is None, 60)
-check('hand the line back to the program', not dlg.line_who.currentText().startswith('Let') or True)
+dlg.table.selectRow(row); dlg.line_who.setCurrentIndex(0); dlg.line_named(); pump(lambda: dlg.thread is None and dlg.naming_thread is None, 60)
+check('hand the line back to the program', dlg.table.item(row, 1).text().split()[0] in ('Sam', 'Priya', 'Tom'), dlg.table.item(row, 1).text())
 
 # playback, silent
 from minutes.ui.player import QtPlayer
